@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepet Bilgi</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script>
+let girilecekOlanUrunAdedi = Number(prompt("Kaç adet ürün gireceksiniz?"));
+
+while(girilecekOlanUrunAdedi<=0 || isNaN(girilecekOlanUrunAdedi)){
+    girilecekOlanUrunAdedi = Number(prompt("Geçerli bir ürün sayısı giriniz: "));
+}
+let sepetToplam = 0;
+
+for(let i = 0; i < girilecekOlanUrunAdedi; i++){
+    let urunAdi = prompt((i+1)+". ürün Adı: ");
+
+    let urunFiyat = parseFloat(prompt((i+1)+". ürün Fiyatı: "));
+    while(urunFiyat < 0 || isNaN(urunFiyat)){
+        urunFiyat = parseFloat(prompt("Ürün fiyatı 0'dan küçük olamaz. Tekrar gir: "));
+    }
+
+    let adet = Number(prompt((i+1)+". ürün Adedi: "));
+    while(adet < 1 || isNaN(adet)){
+        adet = Number(prompt("Ürün adedi 1’den küçük olamaz! Tekrar gir: "));
+    }  
+
+    let urunToplam = urunFiyat * adet;
+    sepetToplam += urunToplam;
+
+    document.write("Fiyatı "+urunFiyat+" TL olan "+urunAdi+" 'dan "+adet+" adet alındı.<br>");
+    document.write("Ürün Toplam: "+urunToplam+" TL<br><br>");
+}
+
+document.write("Sepet Toplamı: "+sepetToplam+" TL<br>");
+
+let indirimOrani = 0;
+
+if(sepetToplam >= 1000){
+    indirimOrani = 0.10;
+}
+else if(sepetToplam >= 500){
+    indirimOrani = 0.05;
+}
+else{
+    document.write("İndirim Yok<br>");
+}
+
+let indirimliToplam = sepetToplam - (sepetToplam * indirimOrani);
+
+if(indirimOrani > 0){
+    document.write("İndirim Oranı: %"+(indirimOrani*100)+"<br>");
+}
+document.write("İndirimli Toplam: "+indirimliToplam+" TL");
+</script>

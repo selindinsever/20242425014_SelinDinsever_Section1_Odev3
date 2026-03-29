@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyifli Filmler</title>
+    <style>
+        .category {
+            margin: 20px 0;
+            color: rgb(0, 0, 0);
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card {
+            min-width: 140px;
+            margin: 4px;
+            border-radius: 5px;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            display: block;
+        }
+
+        button.prev, button.next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            padding: 5px 10px;
+        }
+
+        button.prev { left: 0; }
+        button.next { right: 0; }
+    </style>
+</head>
+<body>
+    <div class="category">
+        <h2>Because you watched Emily in Paris</h2>
+        <div class="slider-container">
+            <button class="prev">&#8592;</button>
+            <div class="slider"></div>
+            <button class="next">&#8594;</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>A funny and cheerful mode</h2>
+        <div class="slider-container">
+            <button class="prev">&#8592;</button>
+            <div class="slider"></div>
+            <button class="next">&#8594;</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>30-Minute Laughs</h2>
+        <div class="slider-container">
+            <button class="prev">&#8592;</button>
+            <div class="slider"></div>
+            <button class="next">&#8594;</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>Only on Netflix</h2>
+        <div class="slider-container">
+            <button class="prev">&#8592;</button>
+            <div class="slider"></div>
+            <button class="next">&#8594;</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>You watched before</h2>
+        <div class="slider-container">
+            <button class="prev">&#8592;</button>
+            <div class="slider"></div>
+            <button class="next">&#8594;</button>
+        </div>
+    </div>
+
+    
+    <script>
+        const movieLists = [
+            ["images/film1.jpeg", "images/film2.jpeg", "images/film3.jpeg", "images/film4.jpeg",
+             "images/film9.jpeg", "images/film10.jpeg", "images/film11.jpeg", "images/film12.jpeg",
+             "images/film1.jpeg", "images/film2.jpeg", "images/film3.jpeg", "images/film4.jpeg"
+            ],
+
+            ["images/film5.jpeg", "images/film6.jpeg", "images/film7.jpeg", "images/film8.jpeg",
+             "images/film17.jpeg", "images/film18.jpeg", "images/film19.jpeg", "images/film20.jpeg",
+            "images/film9.jpeg", "images/film10.jpeg", "images/film11.jpeg", "images/film12.jpeg"],
+
+            ["images/film9.jpeg", "images/film10.jpeg", "images/film11.jpeg", "images/film12.jpeg",
+             "images/film5.jpeg", "images/film6.jpeg", "images/film7.jpeg", "images/film8.jpeg",
+            "images/film17.jpeg", "images/film18.jpeg", "images/film19.jpeg", "images/film20.jpeg"],
+
+            ["images/film13.jpeg", "images/film14.jpeg", "images/film15.jpeg", "images/film16.jpeg",
+             "images/film1.jpeg", "images/film2.jpeg", "images/film3.jpeg", "images/film4.jpeg",
+            "images/film5.jpeg", "images/film6.jpeg", "images/film7.jpeg", "images/film8.jpeg"],
+
+            ["images/film17.jpeg", "images/film18.jpeg", "images/film19.jpeg", "images/film20.jpeg",
+             "images/film9.jpeg", "images/film10.jpeg", "images/film11.jpeg", "images/film12.jpeg",
+            "images/film5.jpeg", "images/film6.jpeg", "images/film7.jpeg", "images/film8.jpeg"]
+        ];
+
+        const sliders = document.querySelectorAll(".slider");
+
+        for (let k = 0; k < sliders.length; k++) {
+            const slider = sliders[k];
+            const movies = movieLists[k];
+            
+            for (let i = 0; i < movies.length; i++) {
+                const card = document.createElement("div");
+                card.classList.add("card");
+
+                const img = document.createElement("img");
+                img.src = movies[i];
+
+                card.appendChild(img);
+                slider.appendChild(card);
+            }
+
+            const container = slider.parentElement;
+            const nextBtn = container.querySelector(".next");
+            const prevBtn = container.querySelector(".prev");
+
+            let offset = 0;
+            const CARD_WIDTH = 148;
+
+            nextBtn.onclick = () => {
+                const maxOffset = slider.children.length * CARD_WIDTH - container.clientWidth;
+                offset = Math.min(offset + CARD_WIDTH * 3, maxOffset);
+                slider.style.transform = `translateX(-${offset}px)`;
+            };
+
+            prevBtn.onclick = () => {
+                offset = Math.max(offset - CARD_WIDTH * 3, 0);
+                slider.style.transform = `translateX(-${offset}px)`;
+            };
+        }
+    </script>
+</body>
+</html>
